@@ -11,8 +11,7 @@ depends() {
 
 install() {
   dinfo "TAILSCALE"
-  echo "tailscale_hostname=$tailscale_hostname" >/tmp/tailscale.conf
-  inst /tmp/tailscale.conf /etc/tailscale/tailscale.conf
+  inst "$tailscale_conf" /etc/tailscale/tailscale.conf
   inst_hook pre-udev 991 "$moddir/tailscale-start.sh"
   inst_hook pre-pivot 05 "$moddir/tailscale-stop.sh"
   inst /build/tailscale/tailscaled.state /etc/tailscale/tailscaled.state
